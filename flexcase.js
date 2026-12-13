@@ -17,6 +17,8 @@ ___PUSH flexcase
 *va=1VA
 *ev=1eV
 *da=1Da
+*nm=1Nm
+ps=1PS
 
 ___POP flexcase
 

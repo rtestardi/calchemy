@@ -371,6 +371,7 @@ ___VERIFY
 ___PUSH Torque
 inlb*=1 inch poundf
 ftlb*=1 foot poundf
+*Nm=1 newton meter
 ___POP Torque
 ___VERIFY
 
@@ -424,7 +425,7 @@ ___VERIFY
 #Money
 cent*=0.01 dollar #U.S.
 
-mAh,mah=0.001 ampere hour
+*Ah,ah=ampere hour
 mpg=1 mile/gallon
 rvalue,Rvalue,rval,Rval=1(sqft deltaF)/(Btu/hour) #thermal insulation
 uvalue,Uvalue,uval,Uval=1(Btu/hour)/(sqft deltaF) #inverse of Rvalue
