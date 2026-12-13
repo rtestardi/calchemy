@@ -1,5 +1,4 @@
-Calchemy™ -- Math Magic
-=======================
+# Calchemy™ -- Math Magic
 
 Calchemy™ is an exciting [not-so-new](https://github.com/rtestardi/calchemy/wiki/The-History-of-Calchemy%E2%84%A2%2C-1988-to-Present)
 units calculator which allows you to perform dimensional arithmetic, analysis, and conversions using any standard units.
