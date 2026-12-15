@@ -147,7 +147,7 @@ nudOFQEMlDRK7TLw9kx4rueEDlTw1RHDEIRbp1U23ftMAFTokJ4QAQEAOw=='/></a>
 </td>
 <td>
 <p id='copyright'>Copyright &copy; 1988-2027 Ken Burgess and Rich Testardi.
-v1.51</p>
+v1.52</p>
 </td>
 </tr></table>
 
@@ -2684,8 +2684,13 @@ function ParseTokens(tokens, line)
                     } else {
                         // define a new unit!
                         unit = new Unit(names, pluralizables, results[r].coefficient, results[r].exponents, type, prefixable, categories, definition);
-                        // if we are not loading the database...
-                        if (! loading) {
+                        // if we are loading the database...
+                        if (loading) {
+                            // make sure names[0] does not exist yet
+                            if (LookupUnit(names[0])) {
+                                throw "duplicate unit " + names[0];
+                            }
+                        } else {
                             if (! mismatches.includes("> " + Simplify(results[r].interpretation))) {
                                 // record the interpretation of the definition
                                 mismatches.push("> " + Simplify(results[r].interpretation));
