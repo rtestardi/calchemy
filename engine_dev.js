@@ -1776,12 +1776,6 @@ function SortMismatches(mismatches, question)
     // we want the simplest mismatches (and its lines of interpretations) first
     // XXX -- can we merge with results and mismatch sorting code?
 
-    // tests needed:
-    //
-    // watts ; kWh/m^3 ; years ? lbs
-    // watts ; kWh/m^3 ; years ?
-    // watts ; kWh/m^3 ; years
-
     if (question != -1) {
         mismatches = mismatches.filter((string) => ! string.match(/^>/)).sort((a, b) => Offs(a) - Offs(b));
         for(var i = 1; i < mismatches.length; i++) {

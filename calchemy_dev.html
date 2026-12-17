@@ -1439,8 +1439,32 @@ var tests =`
     q=asn 1 | > asn(1), defined
     q=
 
-    2pi sqrt(1meter/grav);1?|>2pi(1meter/gravity)^0.5*1?[Time],>2pi(1meter/gravity)^0.5/1?[Time],=2.00641second,>[2pi(1meter/gravity)^0.5]^-1*1?`+
-    `[Frequency],>{[2pi(1meter/gravity)^0.5]*1}^-1?[Frequency],=0.498403hertz
+    2pi sqrt(1meter/grav);1?|>2pi(1meter/gravity)^0.5*1?[Time],>2pi(1meter/gravity)^0.5/1?[Time],=2.00641second,>[2pi(1meter/gravity)^0.5]^-1*1?[Frequency],`+
+    `>{[2pi(1meter/gravity)^0.5]*1}^-1?[Frequency],=0.498403hertz
+
+    # deep solve
+    3; 5; 7|> 3 * 5 * 7,= 105,> 3 * 5 / 7,= 2.14286,> (3 * 5)^-1 * 7,= 0.466667,> [(3 * 5) * 7]^-1,> (3 * 5)^-1 / 7,= 0.00952381,> (3 / 5) * 7,= 4.2,`+
+    `> (3 / 5) / 7,= 0.0857143,> (3 / 5)^-1 * 7,> (3)^-1 * 5 * 7,= 11.6667,> [(3 / 5) * 7]^-1,> (3)^-1 * 5 / 7,= 0.238095
+
+    watts; kWh/m^3; years|> watt * [kilo~watthour / (meter)^3] * year,> ({watt * [kilo~watthour / (meter)^3]}^-1)^-1 * year,[MASS^2*LENGTH*TIME^-4],`+
+    `> watt * [kilo~watthour / (meter)^3] / year,> ({watt * [kilo~watthour / (meter)^3]}^-1 * year)^-1,[MASS^2*LENGTH*TIME^-6],`+
+    `> {watt * [kilo~watthour / (meter)^3]}^-1 * year,[MASS^-2*LENGTH^-1*TIME^6],> ({watt * [kilo~watthour / (meter)^3]} * year)^-1,`+
+    `> {watt * [kilo~watthour / (meter)^3]}^-1 / year,[MASS^-2*LENGTH^-1*TIME^4],> {watt / [kilo~watthour / (meter)^3]} * year,`+
+    `> ({watt}^-1 * [kilo~watthour / (meter)^3])^-1 * year,[Volume or LENGTH^3],> {watt / [kilo~watthour / (meter)^3]} / year,`+
+    `> ({watt}^-1 * [kilo~watthour / (meter)^3] * year)^-1,[LENGTH^3*TIME^-2],> {watt / [kilo~watthour / (meter)^3]}^-1 * year,`+
+    `> {watt}^-1 * [kilo~watthour / (meter)^3] * year,[LENGTH^-3*TIME^2],> ({watt / [kilo~watthour / (meter)^3]} * year)^-1,`+
+    `> {watt}^-1 * [kilo~watthour / (meter)^3] / year,[Volume^-1 or LENGTH^-3]
+
+    watts; kWh/m^3; years ?|> watt * [kilo~watthour / (meter)^3] * year ?,= 113530000000000 kilogramm^2*meter*second^-4,`+
+    `> watt * [kilo~watthour / (meter)^3] / year ?,= 0.114155 kilogramm^2*meter*second^-6,> {watt * [kilo~watthour / (meter)^3]}^-1 * year ?,`+
+    `= 8.76 kilogramm^-2*meter^-1*second^6,> ({watt * [kilo~watthour / (meter)^3]} * year)^-1 ?,> {watt * [kilo~watthour / (meter)^3]}^-1 / year ?,`+
+    `= 8.80828e-15 kilogramm^-2*meter^-1*second^4,> {watt / [kilo~watthour / (meter)^3]} * year ? [Volume],= 8760 liter,`+
+    `> {watt / [kilo~watthour / (meter)^3]} / year ?,= 8.80828e-15 meter^3*second^-2,> {watt / [kilo~watthour / (meter)^3]}^-1 * year ?,`+
+    `> {watt}^-1 * [kilo~watthour / (meter)^3] * year ?,= 113530000000000 meter^-3*second^2,> ({watt / [kilo~watthour / (meter)^3]} * year)^-1 ? [Volume]^-1,`+
+    `> {watt}^-1 * [kilo~watthour / (meter)^3] / year ? [Volume]^-1,= 0.000114155 (liter)^-1
+
+    watts; kWh/m^3; years ? cents|Dimensional Mismatch [LENGTH^-3*MONEY],or [LENGTH^3*MONEY],or [LENGTH^-3*TIME^2*MONEY],or [LENGTH^3*TIME^-2*MONEY],`+
+    `or [MASS^2*LENGTH*TIME^-6*MONEY],or [MASS^2*LENGTH*TIME^-4*MONEY],or [MASS^-2*LENGTH^-1*TIME^4*MONEY],or [MASS^-2*LENGTH^-1*TIME^6*MONEY]
 
     # filters, parameters
     in:ftlb | incompatible units :ftlb
