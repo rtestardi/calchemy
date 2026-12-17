@@ -195,6 +195,7 @@ class Unit {
     // test if units are equal (so we can undefine specifically)
     Equal(unit)
     {
+        // XXX -- do we need toPrecision(6)?
         return this.Compatible(unit, false) && this.coefficient == unit.coefficient;
     }
 
