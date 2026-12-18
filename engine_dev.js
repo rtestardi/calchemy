@@ -1,4 +1,4 @@
-// Calchemy (tm); Math Magic (Units Calculator); http://www.calchemy.com
+// Calchemy (tm) Units Calculator -- Math Magic; http://www.calchemy.com
 // Copyright (c) 1988-2027 Ken Burgess and Rich Testardi.
 
 // This is the calchemy engine; it loads the database one line at a time and then runs user command lines one at a time, returning their output.
