@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 
 <!-- Calchemy (tm); Math Magic; http://www.calchemy.com -->
@@ -147,7 +147,7 @@ nudOFQEMlDRK7TLw9kx4rueEDlTw1RHDEIRbp1U23ftMAFTokJ4QAQEAOw=='/></a>
 </td>
 <td>
 <p id='copyright'>Copyright &copy; 1988-2027 Ken Burgess and Rich Testardi.
-v1.52</p>
+v1.53</p>
 </td>
 </tr></table>
 
@@ -164,10 +164,9 @@ var custom = null;
 //   DERIVED <names> = <expression>  -- define coefficient and exponents for a derived dimension name (cannot be undefined)
 //   AMBIGUOUS <names> = <expression>  -- like derived, but called out for extra testing (cannot be undefined)
 //   PREFIX <names> = <expression>  -- define coefficient for a prefix name (cannot be undefined)
-//   [*]<names> [+-]= <expression>  -- define or undefine a unit (* = unit is prefixable)
 //
-//   <names> format:
-//     [<category|dimension>[, ...]:]<name>[*][, ...]  -- unit names (* = name is pluralizable)
+//   [*]<names> [+-]= <expression>  -- define or undefine a unit (* = unit is prefixable)
+//   <names> format: [<category|dimension>[, ...]:]<name>[*][, ...]  -- unit names (* = name is pluralizable)
 </script>
 
 <script type="text/javascript" src="database_dev.js">
@@ -1830,7 +1829,7 @@ This, again, allows you to enter equations in a more natural format.
 
 <h2 id='numbers'>Numbers</h2>
 <p>Numbers are entered and displayed as defined in <a href=https://tc39.es/ecma262/#prod-StrDecimalLiteral target='_blank'>ECMAScript</a>,
-    with an optional single "." character as the decimal point.
+with an optional single "." character as the decimal point.
 Calchemy allows "," characters to be used for arbitrary digit grouping within numbers, and silently ignores these characters.
 A base 10 exponent can be attached to a number with "e" or "E" followed by the positive or negative base 10 exponent.
 Numerical limits are as defined in 64-bit IEEE-754.
@@ -2209,7 +2208,7 @@ Similarly, dimensions such as Pressure and Latent Heat by Volume are surprisingl
 
 <h1 id='info'>For More Information</h1>
 <p>How does Calchemy work:
-    <a href=https://github.com/rtestardi/calchemy/wiki/How-does-Calchemy-work%3F target=_blank>https://github.com/rtestardi/calchemy/wiki/How-does-Calchemy-work%3F</a>
+<a href=https://github.com/rtestardi/calchemy/wiki/How-does-Calchemy-work%3F target=_blank>https://github.com/rtestardi/calchemy/wiki/How-does-Calchemy-work%3F</a>
 <p>See the GitHub Repository at: <a href=https://github.com/rtestardi/calchemy target=_blank>https://github.com<wbr>/rtestardi/calchemy</a>
 <p>Visit us on the web at: <a href=http://www.calchemy.com target=_blank>http://www.calchemy.com</a>
 `;

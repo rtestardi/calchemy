@@ -6,5 +6,6 @@ if ($exp) {
 } else {
   $out = "calchemy.html"
 }
-gc calchemy_dev.html | %{ if ($_ -match "database_dev.js") { "<script>"; $db } elseif ($_ -match "engine_dev.js") { "<script>"; $e } else { $_ } } | sc $out
+gc calchemy_dev.html | %{ if ($_ -match "database_dev.js") { "<script>"; $db } elseif ($_ -match "engine_dev.js") { "<script>"; $e } else { $_ } } |
+  % { $_ -replace "    "," " -replace "=  *","= " } | sc $out
 gc $out | ?{ $_.length -gt 178 }
